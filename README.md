@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ headerguard
+<img src="docs/branding/hero.svg" width="100%" alt="HeaderGuard — HTTP security auditing for developers. Java 21, zero runtime dependencies, CLI and CI.">
 
 **Grade any website's HTTP security in one command, and stop insecure deploys in CI.**
 
@@ -95,7 +95,9 @@ Fail a deploy pipeline when your staging site's security headers regress:
 
 Inside Actions, headerguard also writes a Markdown table to the **job summary** page, so the results are readable without opening logs.
 
-## How it's built
+## Architecture
+
+![Audit pipeline: Scanner → Snapshot → Checks → Audit → Report](docs/branding/architecture.svg)
 
 ```
 Scanner ──► Snapshot ──► Check × 10 ──► Audit (score, grade) ──► Report (text / json / markdown)
@@ -107,6 +109,12 @@ Scanner ──► Snapshot ──► Check × 10 ──► Audit (score, grade) 
 - **Zero runtime dependencies.** Only the JDK (`java.net.http.HttpClient`); JUnit is test-only. A small attack surface for a security tool.
 - **Scanner tests use a real local HTTP server** (including a deliberately vulnerable CORS endpoint), so the network code is tested without the internet.
 - The CORS probe uses a `.invalid` origin, a TLD reserved so it can never belong to anyone.
+
+## Engineering trade-offs
+
+- **Deterministic checks:** the network snapshot is separated from rule evaluation, making findings easier to test and reproduce.
+- **Minimal dependencies:** using the JDK HTTP client reduces runtime dependency maintenance, at the cost of implementing reporting and checks directly.
+- **Scope:** this is a header and transport configuration audit, not a comprehensive penetration test or proof that a site is secure. Scores reflect the implemented rules.
 
 ## Responsible use
 
@@ -121,4 +129,4 @@ headerguard only sends normal page requests, the same as a browser visit. Still:
 
 ## License
 
-MIT © Aida Kabiri
+MIT © Aida Kabiri · [Engineering portfolio](https://github.com/Ayda8)
